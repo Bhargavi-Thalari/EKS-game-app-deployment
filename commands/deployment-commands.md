@@ -92,4 +92,70 @@ eksctl utils associate-iam-oidc-provider \
 Add the official AWS EKS Helm repository:
 
 ```bash
-helm
+helm repo add eks https://aws.github.io/eks-charts
+```
+
+Update Helm repositories:
+
+```bash
+helm repo update
+```
+
+Verify the configured repositories:
+
+```bash
+helm repo list
+```
+
+## 8. Verify AWS Load Balancer Controller
+
+Check the deployments in the `kube-system` namespace:
+
+```bash
+kubectl get deployment -n kube-system
+```
+
+Check the AWS Load Balancer Controller pods:
+
+```bash
+kubectl get pods -n kube-system
+```
+
+Verify Kubernetes Ingress:
+
+```bash
+kubectl get ingress -n game-2048
+```
+
+## 9. Verify Application Deployment
+
+Check all resources in the application namespace:
+
+```bash
+kubectl get all -n game-2048
+```
+
+Check the Ingress address:
+
+```bash
+kubectl get ingress -n game-2048
+```
+
+Once the Application Load Balancer DNS address is generated, open it in a web browser to access the deployed 2048 Game application.
+
+---
+
+## Important Notes
+
+- Ensure AWS CLI is configured with valid credentials and appropriate permissions.
+- The EKS cluster must be active before deploying Kubernetes resources.
+- Configure the IAM policy and Kubernetes service account required by the AWS Load Balancer Controller.
+- Install the AWS Load Balancer Controller using Helm with the appropriate cluster name, region, VPC ID, and service account configuration.
+- Verify that the Fargate profile selectors match the Kubernetes namespace and pod labels.
+- The Application Load Balancer DNS address may take a few minutes to become available.
+
+**Project:** Kubernetes End-to-End Deployment on AWS EKS – 2048 Game
+
+**AWS Region:** `us-east-1`
+
+**Domain:** Cloud Computing and DevOps
